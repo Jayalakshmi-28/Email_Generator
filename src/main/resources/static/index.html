@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>MailNova - AI Email Generator</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="bg-indigo-50 min-h-screen">
+
+<div id="pageOverlay"></div>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="bg-gray-900 text-white px-10 py-4 flex justify-between items-center shadow-lg sticky top-0 z-50">
+
+<div class="text-2xl font-bold tracking-wide">
+<span class="text-indigo-400">Mail</span>Nova
+</div>
+
+<div class="flex space-x-8">
+<a href="#" onclick="showHome(this)" class="nav-link active">Home</a>
+<a href="#" onclick="showHistory(this)" class="nav-link">History</a>
+<a href="#" onclick="showAbout(this)" class="nav-link">About</a>
+<a href="#" onclick="showContact(this)" class="nav-link">Contact</a>
+
+
+</div>
+
+</nav>
+
+
+<!-- ================= HOME SECTION ================= -->
+
+<div id="homeSection" class="section-content max-w-7xl mx-auto px-8 mt-10">
+
+<!-- HERO SECTION -->
+
+<section class="mt-10">
+
+<div class="grid md:grid-cols-2 gap-12 items-center">
+
+<div>
+
+<h1 class="text-5xl font-bold text-gray-800 leading-tight">
+Create Professional <br>
+Emails with <span class="text-indigo-600">AI</span>
+</h1>
+
+<p class="text-gray-600 mt-6 text-lg leading-relaxed">
+MailNova helps you generate professional emails instantly.
+Use AI to generate emails, upload resumes for job emails,
+and schedule messages automatically.
+</p>
+
+<div class="flex gap-4 mt-8">
+
+<button onclick="showForm()" class="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 shadow">
+Generate Email
+</button>
+
+<button onclick="showResume()" class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 shadow">
+Upload Resume
+</button>
+
+<button onclick="showSchedule()" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 shadow">
+Schedule Email
+</button>
+
+</div>
+
+</div>
+
+<div class="flex justify-center">
+<img src="images/hero.jpg" class="w-[500px]">
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="mt-24">
+
+<h2 class="text-3xl font-bold text-center text-gray-800 mb-12">
+Powerful Features
+</h2>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition">
+
+<img src="images/Ai.png" class="w-16 mb-4">
+
+<h3 class="text-xl font-semibold mb-2">
+AI Email Generator
+</h3>
+
+<p class="text-gray-600">
+Generate professional emails instantly using AI
+based on tone, subject and purpose.
+</p>
+
+</div>
+
+<div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition">
+
+<img src="images/Resume.png" class="w-16 mb-4">
+
+<h3 class="text-xl font-semibold mb-2">
+Resume Based Emails
+</h3>
+
+<p class="text-gray-600">
+Upload your resume and automatically create
+job application emails with AI.
+</p>
+
+</div>
+
+<div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition">
+
+<img src="images/Scheduler.png" class="w-16 mb-4">
+
+<h3 class="text-xl font-semibold mb-2">
+Email Scheduling
+</h3>
+
+<p class="text-gray-600">
+Schedule emails to send automatically
+at your selected date and time.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="mt-24">
+
+<div class="grid md:grid-cols-2 gap-12 items-center">
+
+<div>
+<img src="images/Process.jpg" class="rounded-xl shadow-lg">
+</div>
+
+<div>
+
+<h2 class="text-3xl font-bold text-gray-800 mb-6">
+How MailNova Works
+</h2>
+
+<div class="space-y-6">
+
+<div class="flex gap-4">
+<div class="bg-indigo-600 text-white w-8 h-8 flex items-center justify-center rounded-full">1</div>
+<p class="text-gray-600">Enter email details or upload your resume.</p>
+</div>
+
+<div class="flex gap-4">
+<div class="bg-indigo-600 text-white w-8 h-8 flex items-center justify-center rounded-full">2</div>
+<p class="text-gray-600">AI generates a professional email instantly.</p>
+</div>
+
+<div class="flex gap-4">
+<div class="bg-indigo-600 text-white w-8 h-8 flex items-center justify-center rounded-full">3</div>
+<p class="text-gray-600">Copy the email or schedule it to send later.</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- GENERATOR START -->
+
+<section class="text-center mt-24">
+
+<img src="images/image.jpg" class="w-64 mx-auto mb-4">
+
+<h2 class="text-3xl font-bold text-gray-800">
+Start Generating Emails with AI
+</h2>
+
+<p class="text-gray-600 mt-2">
+Fill the details below and MailNova will generate a professional email.
+</p>
+
+</section>
+
+
+<!-- FEATURE CARDS -->
+
+<div class="grid md:grid-cols-3 gap-6 mt-12 mb-10">
+
+<div class="feature-card bg-indigo-500">
+<h3>AI Email Generator</h3>
+<p>Create professional emails instantly using AI.</p>
+<button onclick="showForm()" class="feature-btn">Start</button>
+</div>
+
+<div class="feature-card bg-green-500">
+<h3>Resume Email Generator</h3>
+<p>Upload your resume to generate job application emails.</p>
+<button onclick="showResume()" class="feature-btn">Upload Resume</button>
+</div>
+
+<div class="feature-card bg-purple-500">
+<h3>Email Scheduler</h3>
+<p>Schedule emails to send automatically later.</p>
+<button onclick="showSchedule()" class="feature-btn">Schedule</button>
+</div>
+
+</div>
+
+
+<!-- FORM SECTION -->
+
+<div id="formSection" class="hidden workspace-card">
+
+<h2 class="section-title">Generate Email with Details</h2>
+
+<div class="grid md:grid-cols-2 gap-4">
+
+<input id="formEmailType" placeholder="Email Type" class="input-style">
+<input id="formTone" placeholder="Tone" class="input-style">
+<input id="formRecipientName" placeholder="Recipient Name" class="input-style">
+<input id="formSenderName" placeholder="Your Name" class="input-style">
+<input id="formSubject" placeholder="Subject" class="input-style md:col-span-2">
+<input id="formPurpose" placeholder="Purpose" class="input-style md:col-span-2">
+<input id="formAdditionalDetails" placeholder="Additional Details" class="input-style md:col-span-2">
+
+</div>
+
+<button onclick="generateFormEmail()" class="main-btn">
+Generate Email
+</button>
+
+</div>
+
+
+<!-- RESUME SECTION -->
+
+<div id="resumeSection" class="hidden workspace-card">
+
+<h2 class="section-title">Generate Email from Resume</h2>
+
+<input type="file" id="resumeFile" class="input-style mb-4">
+
+<div class="grid md:grid-cols-2 gap-4">
+
+<input id="resumeEmailType" placeholder="Email Type" class="input-style">
+<input id="resumeTone" placeholder="Tone" class="input-style">
+<input id="resumeRecipientName" placeholder="Recipient Name" class="input-style">
+<input id="resumeSenderName" placeholder="Your Name" class="input-style">
+<input id="resumeSubject" placeholder="Subject" class="input-style md:col-span-2">
+<input id="resumePurpose" placeholder="Purpose" class="input-style md:col-span-2">
+
+</div>
+
+<button onclick="generateResumeEmail()" class="main-btn">
+Generate Email
+</button>
+
+</div>
+
+
+<!-- SCHEDULER -->
+
+<div id="scheduleSection" class="hidden workspace-card">
+
+<h2 class="section-title">Schedule Email</h2>
+
+<input id="scheduleTo" placeholder="Recipient Email" class="input-style">
+<input id="scheduleSubject" placeholder="Subject" class="input-style">
+
+<label class="text-gray-600 font-medium mt-3 block">
+Select Date & Time
+</label>
+
+<input type="datetime-local" id="scheduleTime" class="input-style">
+
+<button onclick="scheduleEmail()" class="main-btn">
+Schedule Email
+</button>
+
+</div>
+
+
+<!-- RESULT -->
+
+<div class="workspace-card mt-8">
+
+<div class="flex justify-between items-center mb-4">
+
+<h2 class="section-title">Generated Email</h2>
+
+<button onclick="copyEmail()" class="copy-btn">
+Copy
+</button>
+
+</div>
+
+<pre id="result"
+class="bg-gray-100 p-5 rounded-lg text-gray-800 whitespace-pre-wrap break-words overflow-auto max-h-96">
+</pre>
+
+</div>
+
+</div>
+
+
+<!-- ================= HISTORY ================= -->
+
+<div id="historySection" class="section-content hidden max-w-6xl mx-auto mt-10 min-h-[500px]">
+
+<h2 class="text-2xl font-bold mb-6 text-gray-700">
+Email History
+</h2>
+
+<!-- Email Cards -->
+<div id="historyContainer" class="space-y-4"></div>
+
+<!-- Empty State -->
+<div id="emptyHistory" class="hidden text-center mt-10">
+
+<img src="images/history.jpg" class="w-64 mx-auto mb-4">
+
+<p class="text-gray-500 text-lg">
+No emails generated yet.
+</p>
+
+</div>
+
+</div>
+<!-- ================= ABOUT ================= -->
+
+<div id="aboutSection" class="section-content hidden max-w-5xl mx-auto mt-16 px-6">
+
+
+<!-- ABOUT INTRO / EMAIL OVERVIEW -->
+
+<div class="bg-white rounded-2xl shadow-lg p-10 mb-16">
+
+<div class="grid md:grid-cols-2 gap-10 items-center">
+
+<!-- TEXT -->
+
+<div>
+
+<h1 class="text-4xl font-bold text-gray-800 leading-tight">
+Reimagining Professional  
+<span class="text-indigo-600">Email Communication</span>
+</h1>
+
+<p class="text-gray-600 mt-4 text-lg leading-relaxed">
+Email remains one of the most important tools for professional
+communication. However, writing clear and impactful emails
+can take time. MailNova simplifies this process by using
+Artificial Intelligence to instantly generate professional
+emails tailored to your needs.
+</p>
+
+<div class="flex gap-4 mt-6">
+
+<button class="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition">
+Discover More
+</button>
+
+<button class="border border-gray-400 px-6 py-3 rounded-lg hover:bg-gray-100 transition">
+Explore Features
+</button>
+
+</div>
+
+</div>
+
+<!-- IMAGE -->
+
+<div class="flex justify-center">
+
+<img src="images/about1.jpg"
+class="w-[5000px]">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- WHO WE ARE -->
+
+<div class="flex items-start gap-6 mb-16">
+
+<img src="images/about2.jpg" class="w-40 h-40">
+
+<div>
+
+<h2 class="text-3xl font-bold text-blue-700 mb-3">
+Who We Are
+</h2>
+
+<p class="text-gray-600 text-lg leading-relaxed">
+MailNova is an AI-powered email generation platform designed to simplify
+professional communication. The system uses artificial intelligence
+to generate well-structured emails instantly based on user input.
+It helps users save time and effort by automating the email creation process.
+</p>
+
+</div>
+
+</div>
+
+
+
+<hr class="mb-16">
+
+
+
+<!-- CORE INNOVATIONS -->
+
+<div class="mb-16">
+
+<h2 class="text-3xl font-bold text-purple-700 mb-8">
+Core Innovations
+</h2>
+
+
+<!-- Innovation 1 -->
+
+<div class="flex items-start gap-6 mb-8">
+
+<img src="images/about3.jpeg" class="w-20 h-20">
+
+<div>
+
+<h3 class="text-xl font-semibold text-gray-800">
+AI Email Generation
+</h3>
+
+<p class="text-gray-600">
+MailNova uses Gemini AI to generate professional emails instantly
+based on tone, purpose, and subject details provided by the user.
+</p>
+
+</div>
+
+</div>
+
+
+<!-- Innovation 2 -->
+
+<div class="flex items-start gap-6 mb-8">
+
+<img src="images/about4.jpeg" class="w-20 h-16">
+
+<div>
+
+<h3 class="text-xl font-semibold text-gray-800">
+Resume Integration
+</h3>
+
+<p class="text-gray-600">
+Users can upload their resumes and generate personalized job
+application emails automatically using AI.
+</p>
+
+</div>
+
+</div>
+
+
+<!-- Innovation 3 -->
+
+<div class="flex items-start gap-6">
+
+<img src="images/about5.png" class="w-20 h-20">
+
+<div>
+
+<h3 class="text-xl font-semibold text-gray-800">
+Automated Scheduling
+</h3>
+
+<p class="text-gray-600">
+Emails can be scheduled to be sent automatically at a
+specific date and time using the built-in scheduler.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<hr class="mb-16">
+
+
+
+<!-- PROJECT VISION -->
+
+<div class="flex items-start gap-6">
+
+<img src="images/about6.jpg" class="w-24 h-24">
+
+<div>
+
+<h2 class="text-3xl font-bold text-green-700 mb-3">
+Project Vision
+</h2>
+
+<p class="text-gray-600 text-lg leading-relaxed">
+The vision of MailNova is to demonstrate how artificial intelligence
+can simplify everyday communication tasks. By combining AI, backend
+services, and a modern web interface, the project provides a complete
+full-stack solution that improves productivity and reduces the time
+required to write professional emails.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Contact -->
+
+<div id="contactSection" class="section-content hidden max-w-7xl mx-auto mt-16 px-6">
+
+<!-- TITLE -->
+
+<div class="text-center mb-12">
+
+<h2 class="text-4xl font-bold text-gray-800">
+Get in Touch
+</h2>
+
+<p class="text-gray-600 mt-3 max-w-2xl mx-auto">
+Have questions about MailNova or need assistance?
+Our team is here to help you with AI email generation,
+scheduling, and more.
+</p>
+
+</div>
+
+
+<!-- CONTACT CARDS -->
+
+<div class="grid md:grid-cols-3 gap-8 mb-14">
+
+<div class="bg-white shadow-md rounded-xl p-6 flex items-center gap-4">
+
+<img src="images/contact2.jpg" class="w-12">
+
+<div>
+<h3 class="font-semibold">Email Support</h3>
+<p class="text-gray-500 text-sm">support@mailnova.com</p>
+</div>
+
+</div>
+
+
+<div class="bg-white shadow-md rounded-xl p-6 flex items-center gap-4">
+
+<img src="images/contact3.jpeg" class="w-12">
+
+<div>
+<h3 class="font-semibold">Office Location</h3>
+<p class="text-gray-500 text-sm">Hyderabad, India</p>
+</div>
+
+</div>
+
+
+<div class="bg-white shadow-md rounded-xl p-6 flex items-center gap-4">
+
+<img src="images/contact4.png" class="w-12">
+
+<div>
+<h3 class="font-semibold">Call Us</h3>
+<p class="text-gray-500 text-sm">+91 98765 43210</p>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CONTACT FORM + IMAGE -->
+
+<div class="grid md:grid-cols-2 gap-12 items-center">
+
+<!-- LEFT IMAGE -->
+
+<div class="flex justify-center">
+
+<img src="images/contact1.png" class="w-[500px]">
+
+</div>
+
+
+<!-- CONTACT FORM -->
+
+<div class="bg-white shadow-lg rounded-xl p-8">
+
+<h3 class="text-2xl font-semibold mb-6">
+Send us a message
+</h3>
+
+<div class="space-y-4">
+
+<input
+type="text"
+id="contactName"
+placeholder="Your Name"
+class="input-style"
+/>
+<p id="nameError" class="text-red-500 text-sm hidden">Name is required</p>
+
+
+<input
+type="email"
+id="contactEmail"
+placeholder="Your Email"
+class="input-style"
+/>
+<p id="emailError" class="text-red-500 text-sm hidden">Email is required</p>
+
+
+<input
+type="text"
+id="contactSubject"
+placeholder="Subject"
+class="input-style"
+/>
+<p id="subjectError" class="text-red-500 text-sm hidden">Subject is required</p>
+
+
+<textarea
+rows="4"
+id="contactMessage"
+placeholder="Your Message"
+class="input-style"></textarea>
+<p id="messageError" class="text-red-500 text-sm hidden">Message is required</p>
+
+
+<button
+onclick="sendMessage()"
+class="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition w-full">
+
+Send Message
+
+</button>
+
+</div>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer class="bg-gray-800 text-gray-300 mt-20">
+
+<div class="max-w-7xl mx-auto px-8 py-4 grid md:grid-cols-5 gap-6">
+
+<!-- BRAND -->
+
+<div>
+
+<h2 class="text-2xl font-bold text-white mb-4">
+<span class="text-indigo-400">Mail</span>Nova
+</h2>
+
+<p class="text-gray-400 text-sm leading-relaxed">
+MailNova is an AI powered platform that helps users
+generate professional emails instantly using artificial
+intelligence, resume analysis and scheduling automation.
+</p>
+
+</div>
+
+
+<!-- PRODUCT -->
+
+<div>
+
+<h3 class="text-white font-semibold mb-4">
+Product
+</h3>
+
+<ul class="space-y-2 text-sm">
+
+<li class="hover:text-white cursor-pointer">AI Email Generator</li>
+
+<li class="hover:text-white cursor-pointer">Resume Email Generator</li>
+
+<li class="hover:text-white cursor-pointer">Email Scheduler</li>
+
+<li class="hover:text-white cursor-pointer">Email History</li>
+
+</ul>
+
+</div>
+
+
+<!-- COMPANY -->
+
+<div>
+
+<h3 class="text-white font-semibold mb-4">
+Company
+</h3>
+
+<ul class="space-y-2 text-sm">
+
+<li class="hover:text-white cursor-pointer">About Us</li>
+
+<li class="hover:text-white cursor-pointer">Our Vision</li>
+
+<li class="hover:text-white cursor-pointer">Careers</li>
+
+<li class="hover:text-white cursor-pointer">Contact</li>
+
+</ul>
+
+</div>
+
+
+<!-- RESOURCES -->
+
+<div>
+
+<h3 class="text-white font-semibold mb-4">
+Resources
+</h3>
+
+<ul class="space-y-2 text-sm">
+
+<li class="hover:text-white cursor-pointer">Documentation</li>
+
+<li class="hover:text-white cursor-pointer">API Guide</li>
+
+<li class="hover:text-white cursor-pointer">Blog</li>
+
+<li class="hover:text-white cursor-pointer">Help Center</li>
+
+</ul>
+
+</div>
+
+
+<!-- LEGAL -->
+
+<div>
+
+<h3 class="text-white font-semibold mb-4">
+Legal
+</h3>
+
+<ul class="space-y-2 text-sm">
+
+<li class="hover:text-white cursor-pointer">Privacy Policy</li>
+
+<li class="hover:text-white cursor-pointer">Terms of Service</li>
+
+<li class="hover:text-white cursor-pointer">Cookie Policy</li>
+
+<li class="hover:text-white cursor-pointer">Security</li>
+
+</ul>
+
+</div>
+
+</div>
+
+
+<!-- BOTTOM BAR -->
+
+<div class="border-t border-gray-700">
+
+<div class="max-w-7xl mx-auto px-8 py-6 flex flex-col md:flex-row justify-between items-center">
+
+<p class="text-sm text-gray-400">
+© 2026 MailNova. All rights reserved.
+</p>
+
+<div class="flex gap-6 text-sm">
+
+<a href="#" class="hover:text-white">LinkedIn</a>
+
+<a href="#" class="hover:text-white">GitHub</a>
+
+<a href="#" class="hover:text-white">Twitter</a>
+
+</div>
+
+</div>
+
+</div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
